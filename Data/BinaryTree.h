@@ -87,29 +87,9 @@ int FindDepth(TreeNode* root)
     }
     return result;
 }
-int FindHeight_01(TreeNode* root)
-{//深度优先算法DFS--查深度
-    if(root == nullptr) return -1;
-    int result = 0;
-    std::stack<std::pair<TreeNode*, int>> stack;
-
-    stack.push({ root, 0 });
-    while(stack.empty())
-    {
-        TreeNode* temp = stack.top().first;
-        int number = std::max(result, stack.top().second);
-        stack.pop();
-
-        result = std::max(result, number);
-
-        if(temp->right != nullptr) stack.push({ temp->right, number + 1 });
-        if(temp->left != nullptr) stack.push({ temp->left, number + 1 });
-    }
-    return result;
-}
 
 int FindDepthMax(TreeNode* root)
-{
+{//深度优先算法DFS--查深度
     if(root == nullptr) return -1;
     int result = 0;
     std::stack<std::pair<TreeNode*, int>> stack;
